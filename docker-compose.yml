@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  api:
+    build: ./api
+    restart: always
+    ports:
+      - "5555:5000"
+    depends_on:
+      - mysql
+    environment:
+      - NODE_ENV=development
+
+  frontend:
+    build: ./frontend
+    restart: always
+    ports:
+      - "7628:8954"
+    depends_on:
+      - api
+    environment:
+      - NODE_ENV=development
+
+  mysql:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: time_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data_p1:/var/lib/mysql
+
+  adminer:
+    image: adminer:latest
+    restart: always
+    ports:
+      - "7010:8080"
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data_p1:
+
